@@ -1,0 +1,130 @@
+.contactPage {
+  min-height: 100vh;
+  background-color: #f9f9f9;
+}
+
+.contactHeader {
+  background: linear-gradient(135deg, #ff7f50 0%, #ff6333 100%);
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.contactHeader h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.contactHeader p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.contactContainer {
+  max-width: 1100px;
+  margin: -40px auto 40px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.contactInfo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.infoCard {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.infoCard h3 {
+  color: #ff7f50;
+  margin: 0 0 12px 0;
+  font-size: 1.1rem;
+}
+
+.infoCard p {
+  color: #666;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.contactForm {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.formGroup {
+  margin-bottom: 20px;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333;
+}
+
+.formGroup input,
+.formGroup textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus {
+  outline: none;
+  border-color: #ff7f50;
+  box-shadow: 0 0 0 3px rgba(255, 127, 80, 0.1);
+}
+
+.submitBtn {
+  width: 100%;
+  padding: 12px;
+  background: #ff7f50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submitBtn:hover {
+  background: #ff6333;
+}
+
+.successMsg {
+  margin-top: 15px;
+  padding: 12px;
+  background: #d4edda;
+  color: #155724;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .contactContainer {
+    grid-template-columns: 1fr;
+  }
+
+  .contactInfo {
+    grid-template-columns: 1fr;
+  }
+}

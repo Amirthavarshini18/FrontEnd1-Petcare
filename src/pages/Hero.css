@@ -1,0 +1,20 @@
+.hero-section {
+  background-image: url("/Images/banner.jpg"); /* Add a banner in public/Images */
+  background-size: cover;
+  background-position: center;
+  height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+.cta-btn {
+  padding: 12px 25px;
+  font-size: 1.2rem;
+  background-color: #ff7f50;
+  border: none;
+  cursor: pointer;
+  margin-top: 20px;
+}

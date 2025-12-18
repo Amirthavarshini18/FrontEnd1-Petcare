@@ -1,0 +1,105 @@
+.heroSection {
+  height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+.heroContent h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.heroContent p {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+}
+
+.heroBtn {
+  padding: 12px 25px;
+  font-size: 1.2rem;
+  background-color: #ff7f50;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.heroBtn:hover {
+  background-color: #ff6333;
+}
+
+/* About Brand */
+.aboutBrand {
+  padding: 50px 20px;
+  text-align: center;
+  background-color: #f9f9f9;
+}
+
+.aboutBrand h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.aboutBrand p {
+  font-size: 1.1rem;
+  color: #555;
+  max-width: 700px;
+  margin: auto;
+}
+
+/* Card Container */
+.cardContainer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 60px 20px;
+}
+
+.petCard {
+  width: 250px;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  background-color: #fff;
+}
+
+.petCardLink {
+  display: inline-block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.petCard img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.petCard h3 {
+  margin: 10px 0 5px 0;
+  font-size: 1.2rem;
+}
+
+.petCard p {
+  padding: 0 10px 15px 10px;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.petCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+}
+
+/* hide any leftover title/description if present */
+.petCard h3,
+.petCard p {
+  display: none;
+}
