@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1001,
+    "name": "Buddy",
+    "type": "Dog",
+    "age": "3",
+    "breed": "Golden Retriever",
+    "lastFed": "2024-01-15T08:00",
+    "nextFeeding": "2024-01-15T18:00",
+    "image": null
+  },
+  {
+    "id": 1002,
+    "name": "Whiskers",
+    "type": "Cat",
+    "age": "2",
+    "breed": "Persian",
+    "lastFed": "2024-01-15T07:30",
+    "nextFeeding": "2024-01-15T19:30",
+    "image": null
+  },
+  {
+    "id": 1003,
+    "name": "Thunder",
+    "type": "Horse",
+    "age": "8",
+    "breed": "Arabian",
+    "lastFed": "2024-01-15T06:00",
+    "nextFeeding": "2024-01-15T18:00",
+    "image": null
+  },
+  {
+    "id": 1004,
+    "name": "Tweety",
+    "type": "Bird",
+    "age": "1",
+    "breed": "Canary",
+    "lastFed": "2024-01-15T09:00",
+    "nextFeeding": "2024-01-15T21:00",
+    "image": null
+  }
+]

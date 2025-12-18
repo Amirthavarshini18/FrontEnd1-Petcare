@@ -1,0 +1,89 @@
+.petFormContainer {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 40px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+.petFormContainer h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+.sampleBtn {
+  display: block;
+  margin: 0 auto 30px;
+  padding: 10px 20px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.sampleBtn:hover {
+  background: #5568d3;
+}
+
+.petForm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.petForm label {
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 5px;
+}
+
+.petForm input,
+.petForm select {
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.petForm input:focus,
+.petForm select:focus {
+  outline: none;
+  border-color: #ff7f50;
+  box-shadow: 0 0 0 3px rgba(255, 127, 80, 0.1);
+}
+
+.submitBtn {
+  padding: 15px;
+  background: linear-gradient(135deg, #ff7f50 0%, #ff6333 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin-top: 20px;
+}
+
+.submitBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 127, 80, 0.4);
+}
+
+@media (max-width: 768px) {
+  .petFormContainer {
+    margin: 20px;
+    padding: 25px;
+  }
+  
+  .petFormContainer h1 {
+    font-size: 1.5rem;
+  }
+}

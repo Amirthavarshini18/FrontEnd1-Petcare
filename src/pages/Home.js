@@ -21,7 +21,7 @@ const categories = [
     id: 3, 
     title: "Pet Accessories", 
     description: "Collars, toys and daily care items for your pets",
-    image: "/Images/Images/Header.png", 
+    image: "/Images/Images/beagle.png", 
     path: "/products" 
   },
 ];
@@ -41,7 +41,7 @@ const Home = () => {
         }}
       >
         <div className="heroContent">
-          <h1>Premium Pet Care Store</h1>
+          <h1>Furry Care - Premium Pet Store</h1>
           <p>Everything your pets need for a healthy and happy life.</p>
           <Link to="/products">
             <button className="heroBtn">Shop Now</button>

@@ -4,6 +4,7 @@ import Login from "./pages/Login";
 import Products from "./pages/Products";
 import Contact from "./pages/Contact";
 import AdminDashboard from "./pages/AdminDashboard";
+import PetForm from "./pages/PetForm";
 import Header from "./components/Header";
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
               <Route path="/products" element={<Products />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="/add-pet" element={<PetForm />} />
             </Routes>
           </>
         } />

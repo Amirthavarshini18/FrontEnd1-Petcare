@@ -2,47 +2,61 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 28px;
-  background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('../../public/Images/Images/Header.png');
-  background-size: cover;
-  background-position: center;
+  padding: 15px 30px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: #fff;
-  min-height: 33vh;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
 .logo {
   font-weight: 800;
   color: #fff;
-  font-size: 1.3rem;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
 }
 
 .navLinks {
   display: flex;
-  gap: 18px;
+  gap: 25px;
 }
 
 .navItem {
   color: #fff;
   text-decoration: none;
-  padding: 8px 12px;
-  border-radius: 6px;
-  transition: background 0.2s;
+  padding: 10px 15px;
+  border-radius: 25px;
+  transition: all 0.3s;
+  font-weight: 500;
 }
 
 .navItem.active {
-  background: rgba(255,127,80,0.95);
+  background: rgba(255,255,255,0.2);
   color: #fff;
+  transform: translateY(-2px);
 }
 
 .navItem:hover {
-  background: rgba(255,127,80,0.16);
+  background: rgba(255,255,255,0.15);
+  transform: translateY(-1px);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .siteHeader {
-    padding: 12px 14px;
-    min-height: 90px;
+    padding: 12px 20px;
+    flex-direction: column;
+    gap: 15px;
   }
 
-  .navLinks { gap: 10px; }
+  .navLinks { 
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .logo {
+    font-size: 1.3rem;
+  }
 }
