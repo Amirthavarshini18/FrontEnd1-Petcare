@@ -1,0 +1,165 @@
+.petDetailPage {
+  padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.petHeader {
+  margin-bottom: 30px;
+}
+
+.backLink {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+.petInfo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.petIcon {
+  font-size: 4rem;
+}
+
+.petInfo h1 {
+  color: #333;
+  margin: 0 0 5px 0;
+  font-size: 2rem;
+}
+
+.petInfo p {
+  color: #666;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.petSections {
+  display: grid;
+  gap: 25px;
+}
+
+.section {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.section h2 {
+  color: #333;
+  margin: 0 0 20px 0;
+  font-size: 1.4rem;
+}
+
+.feedingControls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.feedingItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.feedingItem label {
+  font-weight: 600;
+  color: #555;
+}
+
+.feedingItem input {
+  padding: 10px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.feedingItem input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.addRecord {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 10px;
+}
+
+.addRecord input,
+.addRecord select {
+  padding: 10px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.addRecord button {
+  padding: 10px 15px;
+  background: linear-gradient(135deg, #ff7f50 0%, #ff6333 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.addRecord button:hover {
+  transform: translateY(-1px);
+}
+
+.records {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.record {
+  padding: 15px;
+  background: #f0f8ff;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+}
+
+.record strong {
+  color: #333;
+}
+
+.record p {
+  margin: 5px 0 0 0;
+  color: #666;
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .petInfo {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .feedingControls {
+    grid-template-columns: 1fr;
+  }
+  
+  .addRecord {
+    grid-template-columns: 1fr;
+  }
+}

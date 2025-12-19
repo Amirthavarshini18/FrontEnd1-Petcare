@@ -1,5 +1,5 @@
 .hero-section {
-  background-image: url("/Images/banner.jpg"); /* Add a banner in public/Images */
+  background-image: url("/Images/banner.jpg"); 
   background-size: cover;
   background-position: center;
   height: 80vh;

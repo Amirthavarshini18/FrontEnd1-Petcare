@@ -1,4 +1,4 @@
-.petFormContainer {
+.Forms {
   max-width: 600px;
   margin: 50px auto;
   padding: 40px;
@@ -7,11 +7,18 @@
   box-shadow: 0 8px 30px rgba(0,0,0,0.1);
 }
 
-.petFormContainer h1 {
+.Forms h1 {
   text-align: center;
   color: #333;
-  margin-bottom: 20px;
+  margin-bottom: 10px;
   font-size: 2rem;
+}
+
+.formSubtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 1rem;
 }
 
 .sampleBtn {
@@ -31,20 +38,20 @@
   background: #5568d3;
 }
 
-.petForm {
+.Forms form {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-.petForm label {
+.Forms label {
   font-weight: 600;
   color: #555;
   margin-bottom: 5px;
 }
 
-.petForm input,
-.petForm select {
+.Forms input,
+.Forms select {
   padding: 12px;
   border: 2px solid #e0e0e0;
   border-radius: 8px;
@@ -52,14 +59,14 @@
   transition: border-color 0.3s;
 }
 
-.petForm input:focus,
-.petForm select:focus {
+.Forms input:focus,
+.Forms select:focus {
   outline: none;
   border-color: #ff7f50;
   box-shadow: 0 0 0 3px rgba(255, 127, 80, 0.1);
 }
 
-.submitBtn {
+.Forms button {
   padding: 15px;
   background: linear-gradient(135deg, #ff7f50 0%, #ff6333 100%);
   color: white;
@@ -69,21 +76,21 @@
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
-  margin-top: 20px;
+  margin-top: 10px;
 }
 
-.submitBtn:hover {
+.Forms button:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(255, 127, 80, 0.4);
 }
 
 @media (max-width: 768px) {
-  .petFormContainer {
+  .Forms {
     margin: 20px;
     padding: 25px;
   }
   
-  .petFormContainer h1 {
+  .Forms h1 {
     font-size: 1.5rem;
   }
 }

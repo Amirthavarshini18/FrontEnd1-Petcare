@@ -12,10 +12,19 @@
 }
 
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-weight: 800;
   color: #fff;
   font-size: 1.5rem;
   letter-spacing: 1px;
+}
+
+.logoImg {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
 }
 
 .navLinks {
@@ -41,6 +50,14 @@
 .navItem:hover {
   background: rgba(255,255,255,0.15);
   transform: translateY(-1px);
+}
+
+.logoutBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: inherit;
+  font-family: inherit;
 }
 
 @media (max-width: 768px) {

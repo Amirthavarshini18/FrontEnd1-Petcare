@@ -6,7 +6,6 @@ const Dashboard = () => {
   return (
     <div className="dashboard">
       
-      {/* SIDEBAR */}
       <aside className="sidebar">
         <div className="logoBox">
           <img src={logo} alt="logo" />
@@ -23,10 +22,8 @@ const Dashboard = () => {
         </ul>
       </aside>
 
-      {/* MAIN AREA */}
       <main className="mainContent">
         
-        {/* HEADER */}
         <header className="topBar">
           <h1>Dashboard</h1>
           <div className="userBox">
@@ -34,7 +31,6 @@ const Dashboard = () => {
           </div>
         </header>
 
-        {/* STATS CARDS */}
         <section className="stats">
           <div className="statCard">
             <h3>Total Pets</h3>
@@ -52,7 +48,6 @@ const Dashboard = () => {
           </div>
         </section>
 
-        {/* INFO SECTION */}
         <section className="infoBox">
           <h2>Quick Overview</h2>
           <p>

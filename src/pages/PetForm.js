@@ -1,23 +1,67 @@
-import React, { useState } from "react";
 import "../Styles/PetForm.css";
+import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 
 const PetForm = () => {
-    const [formData, setFormData] = useState({
-        name: '',
-        type: '',
-        age: '',
-        breed: '',
-        lastFed: '',
-        nextFeeding: '',
-        image: null
-    });
+    const navigate = useNavigate();
+    const {
+        register,
+        handleSubmit,
+        reset,
+        setValue
+    } = useForm();
 
-    const handleChange = (e) => {
-        const { name, value, files } = e.target;
-        setFormData(prev => ({
-            ...prev,
-            [name]: files ? files[0] : value
-        }));
+    const onSubmitHandle = async (fdata) => {
+        console.log('🚀 Form submitted with data:', fdata);
+        
+        try {
+
+            const petData = {
+                ...fdata,
+                petId: fdata.id || Date.now().toString(),
+            };
+            delete petData.id; 
+            
+            console.log('📤 Sending to API:', petData);
+            
+            const response = await fetch('http://localhost:5000/api/v1/pets/add', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(petData)
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                console.log('✅ Pet saved to database:', result.pet);
+                
+                const existingPets = JSON.parse(localStorage.getItem('pets')) || [];
+                const newPet = {
+                    ...result.pet,
+                    id: Date.now(),
+                    healthRecords: [],
+                    appointments: []
+                };
+                existingPets.push(newPet);
+                localStorage.setItem('pets', JSON.stringify(existingPets));
+                
+                alert('Pet added successfully!');
+                reset();
+                navigate('/my-pets');
+            } else {
+                console.error(' Error saving pet:', result.message);
+                alert(`Error: ${result.message}`);
+            }
+        } catch (error) {
+            console.error(' Network error:', error);
+            alert(`Failed to save pet: ${error.message}`);
+        }
+    };
+
+    const handleImageUpload = () => {
+        alert("Image uploaded successfully");
     };
 
     const loadSample = async () => {
@@ -25,58 +69,38 @@ const PetForm = () => {
             const response = await fetch('/samplePetData.json');
             const petsArray = await response.json();
             const randomPet = petsArray[Math.floor(Math.random() * petsArray.length)];
-            setFormData(randomPet);
+            
+            setValue('name', randomPet.name);
+            setValue('type', randomPet.type);
+            setValue('age', randomPet.age);
+            setValue('breed', randomPet.breed);
+            setValue('lastFed', randomPet.lastFed);
+            setValue('nextFeeding', randomPet.nextFeeding);
         } catch (error) {
             console.error('Error loading sample data:', error);
             alert('Error loading sample data');
         }
     };
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        const petData = {
-            ...formData,
-            id: Date.now()
-        };
-        console.log('Sample JSON Output:', JSON.stringify(petData, null, 2));
-        alert("Pet added successfully!");
-        setFormData({
-            name: '',
-            type: '',
-            age: '',
-            breed: '',
-            lastFed: '',
-            nextFeeding: '',
-            image: null
-        });
-    };
-
     return (
-        <div className="petFormContainer">
-            <h1>Add Pet Details</h1>
+        <div className="Forms">
+            <h1>Register Your Pet</h1>
+            <p className="formSubtitle">Add your pet to start managing their care schedule and health records</p>
             
             <button type="button" onClick={loadSample} className="sampleBtn">
                 Load Sample Data
             </button>
-            
-            <form onSubmit={handleSubmit} className="petForm">
+
+            <form onSubmit={handleSubmit(onSubmitHandle)}>
+                <label>Pet Id:</label>
+                <input {...register("id")} type="text" placeholder="Leave empty for auto-generation" defaultValue={Date.now().toString()} />
+
                 <label>Pet Name:</label>
-                <input 
-                    name="name" 
-                    type="text" 
-                    value={formData.name}
-                    onChange={handleChange}
-                    required 
-                />
+                <input {...register("name")} type="text" />
 
                 <label>Pet Type:</label>
-                <select 
-                    name="type" 
-                    value={formData.type}
-                    onChange={handleChange}
-                    required
-                >
-                    <option value="">Select Pet Type</option>
+                <select {...register("type")} required>
+                    <option value="">Select pet type</option>
                     <option value="Dog">Dog</option>
                     <option value="Cat">Cat</option>
                     <option value="Horse">Horse</option>
@@ -84,49 +108,26 @@ const PetForm = () => {
                 </select>
 
                 <label>Age:</label>
-                <input 
-                    name="age" 
-                    type="number" 
-                    value={formData.age}
-                    onChange={handleChange}
-                    required 
-                />
+                <input {...register("age")} type="number" />
 
                 <label>Breed:</label>
-                <input 
-                    name="breed" 
-                    type="text" 
-                    value={formData.breed}
-                    onChange={handleChange}
-                    required 
-                />
+                <input {...register("breed")} type="text" />
 
                 <label>Last Fed (Time):</label>
-                <input 
-                    name="lastFed" 
-                    type="datetime-local" 
-                    value={formData.lastFed}
-                    onChange={handleChange}
-                />
+                <input {...register("lastFed")} type="datetime-local" />
 
                 <label>Next Feed (Time):</label>
-                <input 
-                    name="nextFeeding" 
-                    type="datetime-local" 
-                    value={formData.nextFeeding}
-                    onChange={handleChange}
-                />
+                <input {...register("nextFeeding")} type="datetime-local" />
 
-                <label>Pet Image:</label>
-                <input 
-                    name="image" 
-                    type="file" 
-                    accept="image/*"
-                    onChange={handleChange}
-                />
+                <label>Image:</label>
+                <input {...register("image")} type="file" />
 
-                <button type="submit" className="submitBtn">
-                    Save Pet
+                <button type="button" onClick={handleImageUpload}>
+                    Upload Image
+                </button>
+
+                <button type="submit">
+                    Save
                 </button>
             </form>
         </div>

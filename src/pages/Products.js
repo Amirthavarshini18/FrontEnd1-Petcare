@@ -1,44 +1,64 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import '../Styles/Products.css';
 
-const products = [
-  { 
-    id: 1, 
-    name: 'Premium Dog Food', 
-    basePrice: 2499, 
-    image: '/Images/Images/dog.png',
-    variants: ['Chicken', 'Beef', 'Fish'],
-    sizes: ['Small', 'Large']
-  },
-  { 
-    id: 2, 
-    name: 'Cat Treats', 
-    basePrice: 1699, 
-    image: '/Images/Images/cat.png',
-    variants: ['Salmon', 'Tuna', 'Chicken'],
-    sizes: ['100g', '250g']
-  },
-  { 
-    id: 3, 
-    name: 'Pet Collar', 
-    basePrice: 3299, 
-    image: '/Images/Images/beagle.png',
-    variants: ['Red', 'Blue', 'Black'],
-    sizes: ['Small', 'Medium', 'Large']
-  },
-  { 
-    id: 4, 
-    name: 'Horse Nutrition', 
-    basePrice: 4199, 
-    image: '/Images/Images/horse.png',
-    variants: ['Vitamin', 'Protein', 'Mineral'],
-    sizes: ['1kg', '5kg']
-  }
-];
-
 const Products = () => {
-  const [cart, setCart] = useState([]);
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [cartCount, setCartCount] = useState(0);
   const [selectedVariants, setSelectedVariants] = useState({});
+
+  useEffect(() => {
+    loadProducts();
+    updateCartCount();
+  }, []);
+
+  const loadProducts = async () => {
+    try {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        alert('Please login to view products');
+        return;
+      }
+
+      const response = await fetch('http://localhost:5000/api/v1/products/all', {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        }
+      });
+
+      const result = await response.json();
+      
+      if (response.ok) {
+        const formattedProducts = result.data.map(product => ({
+          ...product,
+          id: product._id,
+          variants: product.variants ? product.variants.split(',') : [],
+          sizes: product.sizes ? product.sizes.split(',') : []
+        }));
+        setProducts(formattedProducts);
+      } else {
+        console.error('Error loading products:', result.message);
+        if (response.status === 401) {
+          alert('Session expired. Please login again.');
+          localStorage.removeItem('token');
+          localStorage.removeItem('auth');
+          window.location.href = '/login';
+        }
+      }
+    } catch (error) {
+      console.error('Network error:', error);
+      alert('Failed to load products. Please check your connection.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const updateCartCount = () => {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    setCartCount(cart.reduce((total, item) => total + item.quantity, 0));
+  };
 
   const handleVariantChange = (productId, type, value) => {
     setSelectedVariants(prev => ({
@@ -53,16 +73,44 @@ const Products = () => {
       ...product,
       variant: variant.variant || product.variants[0],
       size: variant.size || product.sizes[0],
-      price: product.basePrice + (variant.size === 'Large' || variant.size === '250g' || variant.size === '5kg' ? 500 : 0)
+      price: product.basePrice + (variant.size === 'Large' || variant.size === '250g' || variant.size === '5kg' ? 500 : 0),
+      quantity: 1
     };
-    setCart([...cart, cartItem]);
+    
+    const existingCart = JSON.parse(localStorage.getItem('cart')) || [];
+    const existingItemIndex = existingCart.findIndex(item => 
+      item.id === product.id && 
+      item.variant === cartItem.variant && 
+      item.size === cartItem.size
+    );
+    
+    if (existingItemIndex >= 0) {
+      existingCart[existingItemIndex].quantity += 1;
+    } else {
+      existingCart.push(cartItem);
+    }
+    
+    localStorage.setItem('cart', JSON.stringify(existingCart));
+    updateCartCount();
     alert(`${product.name} added to cart!`);
   };
 
+  if (loading) {
+    return (
+      <div className="productsPage">
+        <div className="loading">Loading products...</div>
+      </div>
+    );
+  }
+
   return (
     <div className="productsPage">
-      <h1>Our Products</h1>
-      <div className="cartCounter">Cart: {cart.length} items</div>
+      <h1>Pet Care Products</h1>
+      <div className="cartHeader">
+        <Link to="/cart" className="cartCounter">
+          🛒 Cart: {cartCount} items
+        </Link>
+      </div>
       <div className="productsGrid">
         {products.map(product => {
           const variant = selectedVariants[product.id] || {};
@@ -88,7 +136,7 @@ const Products = () => {
               </div>
               
               <div className="productFooter">
-                <span className="price">Rs {currentPrice.toLocaleString()}</span>
+                <span className="price">₹ {currentPrice.toLocaleString()}</span>
                 <button className="addBtn" onClick={() => addToCart(product)}>Add to Cart</button>
               </div>
             </div>

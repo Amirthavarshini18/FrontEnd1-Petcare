@@ -5,31 +5,30 @@ import "../Styles/Home.css";
 const categories = [
   { 
     id: 1, 
-    title: "Pet Food & Nutrition", 
-    description: "Premium quality food and treats for your beloved pets",
+    title: "Pet Store", 
+    description: "Premium quality food, treats and accessories for your pets",
     image: "/Images/Images/FeedingSchedule.png", 
     path: "/products" 
   },
   { 
     id: 2, 
-    title: "Health & Wellness", 
-    description: "Essential supplements and health products for pet care",
+    title: "Pet Care Dashboard", 
+    description: "Manage your pets' health records and feeding schedules",
     image: "/Images/Images/HealthTracking.png", 
-    path: "/products" 
+    path: "/my-pets" 
   },
   { 
     id: 3, 
-    title: "Pet Accessories", 
-    description: "Collars, toys and daily care items for your pets",
-    image: "/Images/Images/beagle.png", 
-    path: "/products" 
+    title: "Add New Pet", 
+    description: "Register a new pet to start tracking their care",
+    image: "/Images/Images/Contact.png", 
+    path: "/add-pet" 
   },
 ];
 
 const Home = () => {
   return (
     <div>
-      {/* HERO SECTION */}
       <section
         className="heroSection"
         style={{
@@ -41,26 +40,24 @@ const Home = () => {
         }}
       >
         <div className="heroContent">
-          <h1>Furry Care - Premium Pet Store</h1>
-          <p>Everything your pets need for a healthy and happy life.</p>
+          <h1>Furry Care - Pet Store & Care Scheduler</h1>
+          <p>Shop premium pet products and manage your pets' health & feeding schedules in one place.</p>
           <Link to="/products">
             <button className="heroBtn">Shop Now</button>
           </Link>
         </div>
       </section>
 
-      {/* ABOUT BRAND */}
       <section className="aboutBrand">
-        <h2>Why Choose Our Pet Store</h2>
+        <h2>Complete Pet Care Solution</h2>
         <p>
-          We provide premium quality pet products including nutritious food, health supplements, 
-          and essential accessories. Your pet's health and happiness is our priority.
+          Shop for premium pet products and manage your pets' complete care schedule. 
+          Track feeding times, health records, appointments, and more - all in one platform.
         </p>
       </section>
 
-      {/* CATEGORY CARDS WITH TEXT */}
       <section className="cardContainer">
-        <h2 style={{textAlign: 'center', marginBottom: '30px', fontSize: '2rem'}}>Shop by Category</h2>
+        <h2 style={{textAlign: 'center', marginBottom: '30px', fontSize: '2rem'}}>Get Started</h2>
         <div className="cardsGrid">
           {categories.map((cat) => (
             <Link key={cat.id} to={cat.path} className="categoryCardLink">

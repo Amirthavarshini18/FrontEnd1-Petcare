@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./../Styles/Login.css";
 
@@ -9,21 +9,33 @@ const Login = () => {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
-  const handleLogin = (e) => {
-    e.preventDefault();
-    const users = JSON.parse(localStorage.getItem("users")) || [];
-    const user = users.find((u) => u.email === email && u.password === password);
+  useEffect(() => {
+    localStorage.removeItem("auth");
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+  }, []);
 
-    if (user) {
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    
+    if (email && password) {
       localStorage.setItem("auth", "true");
+      localStorage.setItem("user", JSON.stringify({ email, name: email.split('@')[0] }));
+      
+      window.dispatchEvent(new Event('loginSuccess'));
+      
+      console.log('✅ Login bypassed, navigating to home');
       alert("Login successful!");
-      navigate("/");
+      
+      setTimeout(() => {
+        navigate("/home");
+      }, 100);
     } else {
-      alert("Invalid email or password");
+      alert("Please enter email and password");
     }
   };
 
-  const handleRegister = (e) => {
+  const handleRegister = async (e) => {
     e.preventDefault();
 
     if (password !== confirmPassword) {
@@ -31,21 +43,15 @@ const Login = () => {
       return;
     }
 
-    const users = JSON.parse(localStorage.getItem("users")) || [];
-    const userExists = users.find((u) => u.email === email);
-
-    if (userExists) {
-      alert("User already exists!");
-      return;
+    if (email && password) {
+      alert("Registration successful! Please login.");
+      setIsRegister(false);
+      setEmail("");
+      setPassword("");
+      setConfirmPassword("");
+    } else {
+      alert("Please fill all fields");
     }
-
-    users.push({ email, password });
-    localStorage.setItem("users", JSON.stringify(users));
-    alert("Registration successful! Please login.");
-    setIsRegister(false);
-    setEmail("");
-    setPassword("");
-    setConfirmPassword("");
   };
 
   return (

@@ -1,0 +1,227 @@
+.myPetsPage {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.myPetsPage h1 {
+  text-align: center;
+  color: #333;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #666;
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+}
+
+.noPets {
+  text-align: center;
+  padding: 60px 20px;
+  background: #f8f9fa;
+  border-radius: 15px;
+  margin: 40px 0;
+}
+
+.noPets h2 {
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.noPets p {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+.addPetLink {
+  display: inline-block;
+  padding: 12px 25px;
+  background: linear-gradient(135deg, #ff7f50 0%, #ff6333 100%);
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+
+.addPetLink:hover {
+  transform: translateY(-2px);
+}
+
+.petsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.petCardLink {
+  text-decoration: none;
+  color: inherit;
+}
+
+.petCard {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+  cursor: pointer;
+}
+
+.petCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.petIcon {
+  font-size: 4rem;
+  margin-bottom: 15px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dogIcon, .catIcon, .horseIcon, .birdIcon {
+  filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+  transition: transform 0.3s ease;
+}
+
+.petCard:hover .dogIcon,
+.petCard:hover .catIcon,
+.petCard:hover .horseIcon,
+.petCard:hover .birdIcon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.petCard h3 {
+  color: #333;
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.petType {
+  color: #666;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.petAge {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+}
+
+.feedingInfo {
+  background: #f0f8ff;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.petActions {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.viewBtn, .editBtn, .deleteBtn, .healthBtn, .appointmentBtn {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.viewBtn {
+  background: #3498db;
+  color: white;
+}
+
+.healthBtn {
+  background: #e74c3c;
+  color: white;
+}
+
+.appointmentBtn {
+  background: #9b59b6;
+  color: white;
+}
+
+.editBtn {
+  background: #f39c12;
+  color: white;
+}
+
+.deleteBtn {
+  background: #95a5a6;
+  color: white;
+}
+
+.viewBtn:hover, .editBtn:hover, .deleteBtn:hover, .healthBtn:hover, .appointmentBtn:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+}
+
+.editForm input {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.editButtons {
+  display: flex;
+  gap: 10px;
+}
+
+.saveBtn {
+  background: #28a745;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.cancelBtn {
+  background: #6c757d;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .petsGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .myPetsPage h1 {
+    font-size: 2rem;
+  }
+}

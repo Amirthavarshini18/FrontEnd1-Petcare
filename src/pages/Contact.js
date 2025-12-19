@@ -14,7 +14,19 @@ const Contact = () => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    if (name === 'phone') {
+      let formattedPhone = value.replace(/\D/g, '');
+      if (formattedPhone.length > 0 && !formattedPhone.startsWith('91')) {
+        formattedPhone = '91' + formattedPhone;
+      }
+      if (formattedPhone.length > 12) {
+        formattedPhone = formattedPhone.slice(0, 12);
+      }
+      const displayPhone = formattedPhone ? '+' + formattedPhone.replace(/(\d{2})(\d{5})(\d{5})/, '$1 $2 $3') : '';
+      setFormData(prev => ({ ...prev, [name]: displayPhone }));
+    } else {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
   };
 
   const handleSubmit = (e) => {
@@ -36,19 +48,19 @@ const Contact = () => {
       <div className="contactContainer">
         <div className="contactInfo">
           <div className="infoCard">
-            <h3>📍 Address</h3>
+            <h3>Address</h3>
             <p>123 Pet Street, Animal City, AC 12345</p>
           </div>
           <div className="infoCard">
-            <h3>📞 Phone</h3>
-            <p>+1 (555) 123-4567</p>
+            <h3>Phone</h3>
+            <p>+91 98765 43210</p>
           </div>
           <div className="infoCard">
-            <h3>✉️ Email</h3>
+            <h3>Email</h3>
             <p>support@petcare.com</p>
           </div>
           <div className="infoCard">
-            <h3>🕐 Hours</h3>
+            <h3>Hours</h3>
             <p>Mon - Fri: 9AM - 6PM<br/>Sat - Sun: 10AM - 4PM</p>
           </div>
         </div>
@@ -85,7 +97,8 @@ const Contact = () => {
               name="phone"
               value={formData.phone}
               onChange={handleChange}
-              placeholder="(555) 123-4567"
+              placeholder="+91 98765 43210"
+              maxLength="15"
             />
           </div>
 

@@ -1,0 +1,244 @@
+.healthRecordsPage {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.backBtn {
+  padding: 10px 20px;
+  background: #3498db;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.backBtn:hover {
+  background: #2980b9;
+}
+
+.pageHeader h1 {
+  color: #2c3e50;
+  margin: 0;
+}
+
+.recordsContainer {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.recordsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 30px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.recordsHeader h2 {
+  margin: 0;
+  color: #2c3e50;
+}
+
+.addRecordBtn {
+  padding: 12px 24px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.addRecordBtn:hover {
+  background: #229954;
+}
+
+.addRecordForm {
+  padding: 30px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.addRecordForm h3 {
+  margin: 0 0 20px 0;
+  color: #2c3e50;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.formGrid input, .formGrid select {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.addRecordForm textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  resize: vertical;
+  margin-bottom: 20px;
+}
+
+.formActions {
+  display: flex;
+  gap: 15px;
+}
+
+.saveBtn, .cancelBtn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.saveBtn {
+  background: #27ae60;
+  color: white;
+}
+
+.saveBtn:hover {
+  background: #229954;
+}
+
+.cancelBtn {
+  background: #95a5a6;
+  color: white;
+}
+
+.cancelBtn:hover {
+  background: #7f8c8d;
+}
+
+.recordsTable {
+  padding: 30px;
+}
+
+.noRecords {
+  text-align: center;
+  padding: 60px 20px;
+  color: #7f8c8d;
+}
+
+.recordsTable table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.recordsTable th {
+  background: #f8f9fa;
+  padding: 15px 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #2c3e50;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.recordsTable td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #e9ecef;
+  vertical-align: middle;
+}
+
+.recordsTable tr:hover {
+  background: #f8f9fa;
+}
+
+.record-completed {
+  background: rgba(39, 174, 96, 0.1);
+}
+
+.record-overdue {
+  background: rgba(231, 76, 60, 0.1);
+}
+
+.typeTag {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.typeTag.vaccination { background: #e8f5e8; color: #27ae60; }
+.typeTag.checkup { background: #e3f2fd; color: #2196f3; }
+.typeTag.treatment { background: #fff3e0; color: #ff9800; }
+.typeTag.surgery { background: #ffebee; color: #f44336; }
+.typeTag.dental { background: #f3e5f5; color: #9c27b0; }
+.typeTag.emergency { background: #ffebee; color: #d32f2f; }
+
+.statusBadge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.doneBtn {
+  padding: 8px 16px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+
+.doneBtn:hover {
+  background: #229954;
+}
+
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: #7f8c8d;
+  font-size: 18px;
+}
+
+.dateCell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.urgentBadge {
+  background: #e74c3c;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}

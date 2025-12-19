@@ -1,0 +1,150 @@
+.cartPage {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.cartPage h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 30px;
+}
+
+.emptyCart {
+  text-align: center;
+  padding: 60px 20px;
+  color: #7f8c8d;
+}
+
+.cartItems {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.cartItem {
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  gap: 20px;
+}
+
+.cartItem img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.itemDetails {
+  flex: 1;
+}
+
+.itemDetails h3 {
+  margin: 0 0 5px 0;
+  color: #2c3e50;
+}
+
+.itemDetails p {
+  margin: 0 0 10px 0;
+  color: #7f8c8d;
+  font-size: 14px;
+}
+
+.itemPrice {
+  font-weight: bold;
+  color: #e74c3c;
+}
+
+.quantityControls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantityControls button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #ddd;
+  background: #f8f9fa;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.quantityControls button:hover {
+  background: #e9ecef;
+}
+
+.itemTotal {
+  font-weight: bold;
+  color: #27ae60;
+  min-width: 100px;
+  text-align: right;
+}
+
+.removeBtn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: #e74c3c;
+  color: white;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.removeBtn:hover {
+  background: #c0392b;
+}
+
+.cartSummary {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.totalSection h3 {
+  text-align: center;
+  color: #2c3e50;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.cartActions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.clearBtn, .checkoutBtn {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.clearBtn {
+  background: #95a5a6;
+  color: white;
+}
+
+.clearBtn:hover {
+  background: #7f8c8d;
+}
+
+.checkoutBtn {
+  background: #27ae60;
+  color: white;
+}
+
+.checkoutBtn:hover {
+  background: #229954;
+}
